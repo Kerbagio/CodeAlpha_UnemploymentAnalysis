@@ -60,6 +60,7 @@ plt.ylabel('Estimated Unemployment Rate (%)')
 plt.title('India Unemployment Rate Over Time (2019-2020)')
 plt.xticks(rotation=45)
 plt.tight_layout()
+plt.savefig('trend_over_time.png', dpi=150, bbox_inches='tight')
 plt.show()
 
 rural_urban = df1.groupby(['Date', 'Area'])['Estimated Unemployment Rate (%)'].mean().unstack()
@@ -73,6 +74,7 @@ plt.title('Rural vs Urban Unemployment Rate Over Time')
 plt.legend()
 plt.xticks(rotation=45)
 plt.tight_layout()
+plt.savefig('rural_vs_urban.png', dpi=150, bbox_inches='tight')
 plt.show()
 
 
@@ -108,6 +110,7 @@ plt.xlabel('Estimated Unemployment Rate (%)')
 plt.title(f'Top 10 Regions by Unemployment Rate on Peak Date ({peak_date.strftime("%B %Y")})')
 plt.gca().invert_yaxis()  # highest value at the top
 plt.tight_layout()
+plt.savefig('top10_regions.png', dpi=150, bbox_inches='tight')
 plt.show()
 
 # Average unemployment rate by broader geographic zone
@@ -122,4 +125,5 @@ plt.xlabel('Zone')
 plt.ylabel('Average Estimated Unemployment Rate (%)')
 plt.title('Average Unemployment Rate by Region (2020)')
 plt.tight_layout()
+plt.savefig('unemployment_by_zone.png', dpi=150, bbox_inches='tight')
 plt.show()

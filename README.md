@@ -62,7 +62,19 @@ Two datasets from Kaggle's \[Unemployment in India](https://www.kaggle.com/datas
 
 \- By geographic zone, \*\*North India had the highest average unemployment rate (15.89%)\*\*, followed by East (13.92%), Northeast (10.95%), and South (10.45%), while \*\*West India had the lowest (8.24%)\*\*
 
+## Visualizations
 
+### National unemployment trend
+![Unemployment trend over time](trend_over_time.png)
+
+### Rural vs Urban comparison
+![Rural vs Urban unemployment](rural_vs_urban.png)
+
+### Top 10 hardest-hit regions (peak month)
+![Top 10 regions by unemployment rate](top10_regions.png)
+
+### Unemployment by zone
+![Unemployment rate by zone](unemployment_by_zone.png)
 
 \## How to Run
 
