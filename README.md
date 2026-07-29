@@ -80,6 +80,32 @@ Unemployment peaked nationally on **31 May 2020** at **24.88%**.
 
 North India saw the highest average unemployment rate of any zone in 2020, while West India was the least affected.
 
+## Bonus Investigation
+
+### Is the before/after Covid gap statistically real?
+
+A two-sample t-test was run comparing 2019 unemployment rates against the Apr-Jun 2020 peak:
+
+| | Value |
+|---|---|
+| T-statistic | -7.95 |
+| P-value | < 0.000001 |
+
+With a p-value this far below the standard 0.05 threshold, the jump in unemployment is a statistically significant effect, not something explainable by random variation.
+
+### Did unemployment actually recover?
+
+Using Dataset 2's later 2020 months to check whether the rate came back down:
+
+![Unemployment recovery through late 2020](recovery_trend.png)
+
+| | Average unemployment rate |
+|---|---|
+| 2019 (pre-Covid baseline) | 9.40% |
+| November 2020 (latest available) | 8.03% |
+
+By November 2020, the average rate had actually fallen *below* the pre-Covid baseline. One honest caveat: this compares figures from two separate source files, which may have slightly different regional sampling, so this should be read as a strong recovery signal rather than a perfectly like-for-like comparison.
+
 ## How to Run
 1. Clone this repository
 2. Install dependencies: `pip install pandas matplotlib`

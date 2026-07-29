@@ -127,3 +127,42 @@ plt.title('Average Unemployment Rate by Region (2020)')
 plt.tight_layout()
 plt.savefig('unemployment_by_zone.png', dpi=150, bbox_inches='tight')
 plt.show()
+
+
+from scipy import stats
+
+# --- Is the before/after Covid gap statistically real, or could it be noise? ---
+before_data = df1[df1['Date'] < '2020-01-01']['Estimated Unemployment Rate (%)']
+during_data = df1[(df1['Date'] >= '2020-04-01') & (df1['Date'] <= '2020-06-30')]['Estimated Unemployment Rate (%)']
+
+t_stat, p_value = stats.ttest_ind(before_data, during_data, equal_var=False)
+
+print(f"\nT-test: Before vs During Covid Peak")
+print(f"T-statistic: {t_stat:.2f}")
+print(f"P-value: {p_value:.6f}")
+
+if p_value < 0.05:
+    print("This difference is statistically significant (p < 0.05) -- not due to random chance.")
+else:
+    print("This difference is not statistically significant.")
+
+# --- Did unemployment actually recover by late 2020? ---
+recovery_trend = df2.groupby('Date')['Estimated Unemployment Rate (%)'].mean()
+
+plt.figure(figsize=(10, 5))
+plt.plot(recovery_trend.index, recovery_trend.values, color='darkred', marker='o')
+plt.axhline(y=before_data.mean(), color='green', linestyle='--',
+            label=f'2019 average ({before_data.mean():.2f}%)')
+plt.xlabel('Date')
+plt.ylabel('Estimated Unemployment Rate (%)')
+plt.title('Unemployment Recovery Through Late 2020')
+plt.xticks(rotation=45)
+plt.legend()
+plt.tight_layout()
+plt.savefig('recovery_trend.png', dpi=150, bbox_inches='tight')
+plt.show()
+
+latest_rate = df2[df2['Date'] == df2['Date'].max()]['Estimated Unemployment Rate (%)'].mean()
+print(f"\nLatest available (Nov 2020) average rate: {latest_rate:.2f}%")
+print(f"2019 pre-Covid average: {before_data.mean():.2f}%")
+print(f"Remaining gap: {latest_rate - before_data.mean():.2f} percentage points")
